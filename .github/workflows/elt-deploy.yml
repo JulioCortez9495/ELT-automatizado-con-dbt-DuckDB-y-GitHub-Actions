@@ -50,6 +50,6 @@ jobs:
 
       - name: Deploy to Hugging Face Spaces
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.PE_TOKEN }}
         run: |
-          git push --force https://[TU_USUARIO_HF]:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/[TU_USUARIO_HF]/[TU_SPACE_HF] HEAD:main
+          git push --force https://SAMUEL-CO:${{ secrets.PE_TOKEN }}@huggingface.co/spaces/SAMUEL-CO/PEPILINE-AUTOMATIZADO HEAD:main
