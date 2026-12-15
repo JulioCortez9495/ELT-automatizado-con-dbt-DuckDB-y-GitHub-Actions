@@ -1,0 +1,10 @@
+*.duckdb
+*.duckdb.wal
+dbt_project/target/
+dbt_project/logs/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

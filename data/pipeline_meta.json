@@ -1,0 +1,16 @@
+{
+  "project": "SeisFlow: Pipeline ELT Sísmico con dbt y DuckDB",
+  "last_run_utc": "2026-12-15 23:18:23 UTC",
+  "bronze_rows": 398,
+  "silver_rows": 398,
+  "gold_models": [
+    "mart_seismic_summary",
+    "mart_daily_trends",
+    "mart_top_events"
+  ],
+  "dbt_tests": {
+    "status": "passed",
+    "total_checks": 27,
+    "passed": 27
+  }
+}

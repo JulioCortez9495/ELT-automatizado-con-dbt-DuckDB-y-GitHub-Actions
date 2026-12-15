@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Capa Bronze con datos crudos extraídos de la API GeoJSON de USGS."
+    tables:
+      - name: raw_earthquakes
+        description: "Eventos sísmicos crudos de los últimos 7 días (M >= 2.5)."
+        columns:
+          - name: id
+            tests:
+              - not_null
+
+models:
+  - name: stg_earthquakes
+    description: "Capa Silver: sismos limpios, tipados, con timestamps UTC y categorización de magnitud."
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: magnitude
+        tests:
+          - not_null
+      - name: magnitude_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Menor', 'Moderado', 'Fuerte', 'Mayor']
+      - name: event_time_utc
+        tests:
+          - not_null
+      - name: event_date_utc
+        tests:
+          - not_null
+      - name: region
+        tests:
+          - not_null

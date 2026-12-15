@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeisFlow — Pipeline ELT Sísmico con dbt y DuckDB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-row">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <h1>SeisFlow</h1>
+          <span class="stack-badge">Python + DuckDB + dbt + GitHub Actions</span>
+        </div>
+        <p class="subtitle">
+          Pipeline ELT Sísmico 100% Serverless &mdash; Monitoreo Global USGS (Últimos 7 días, M &ge; 2.5)
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="meta-label">Última ejecución del pipeline</span>
+        <span id="last-updated" class="meta-value">Cargando...</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Indicadores clave de rendimiento">
+      <article class="kpi-card">
+        <span class="kpi-label">Total de Sismos</span>
+        <strong id="kpi-total" class="kpi-value">--</strong>
+        <span class="kpi-foot">Eventos procesados (últimos 7 días)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Magnitud Máxima</span>
+        <strong id="kpi-max-mag" class="kpi-value accent-amber">--</strong>
+        <span class="kpi-foot">Escala de magnitud momento (Mw)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Profundidad Promedio</span>
+        <strong id="kpi-avg-depth" class="kpi-value accent-cyan">--</strong>
+        <span class="kpi-foot">Kilómetros bajo la superficie</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Eventos Fuertes &ge; 5.0</span>
+        <strong id="kpi-strong" class="kpi-value accent-red">--</strong>
+        <span class="kpi-foot">Sismos de impacto significativo</span>
+      </article>
+    </section>
+
+    <section class="medallion-section" aria-label="Arquitectura Medallón y calidad de datos">
+      <div class="section-header">
+        <h2>Arquitectura Medallón &amp; Calidad de Datos</h2>
+        <span id="dbt-test-badge" class="test-badge">dbt test: verificando...</span>
+      </div>
+      <div class="pipeline-flow">
+        <div class="stage-card">
+          <span class="stage-tag">Fuente</span>
+          <strong>API USGS</strong>
+          <small>GeoJSON Feed 2.5+</small>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="stage-card stage-bronze">
+          <span class="stage-tag">Bronze</span>
+          <strong>DuckDB</strong>
+          <small>raw.raw_earthquakes</small>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="stage-card stage-silver">
+          <span class="stage-tag">Silver</span>
+          <strong>dbt View</strong>
+          <small>stg_earthquakes</small>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="stage-card stage-gold">
+          <span class="stage-tag">Gold</span>
+          <strong>dbt Marts</strong>
+          <small>3 tablas analíticas</small>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="stage-card stage-deploy">
+          <span class="stage-tag">Consumo</span>
+          <strong>Hugging Face Spaces</strong>
+          <small>Dashboard Static SDK</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-grid" aria-label="Visualizaciones analíticas">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Tendencia Diaria de Eventos Sísmicos</h2>
+          <span class="panel-hint">Conteo diario y magnitud máxima (UTC)</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="dailyTrendsChart"></canvas>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Distribución por Categoría de Magnitud</h2>
+          <span class="panel-hint">Menor (&lt;4) &middot; Moderado (4-4.9) &middot; Fuerte (5-5.9) &middot; Mayor (&ge;6)</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel table-panel" aria-label="Top 15 eventos sísmicos">
+      <div class="table-header">
+        <div>
+          <h2>Top 15 Eventos Sísmicos Más Fuertes</h2>
+          <span class="panel-hint">Ordenados por magnitud descendente</span>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filtrar por categoría de magnitud">
+          <button type="button" class="filter-btn active" data-category="ALL">Todos</button>
+          <button type="button" class="filter-btn" data-category="Mayor">Mayor</button>
+          <button type="button" class="filter-btn" data-category="Fuerte">Fuerte</button>
+          <button type="button" class="filter-btn" data-category="Moderado">Moderado</button>
+          <button type="button" class="filter-btn" data-category="Menor">Menor</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha (UTC)</th>
+              <th>Lugar / Región</th>
+              <th>Magnitud</th>
+              <th>Categoría</th>
+              <th>Profundidad</th>
+              <th>Tsunami</th>
+              <th>Fuente</th>
+            </tr>
+          </thead>
+          <tbody id="events-table-body">
+            <tr>
+              <td colspan="8" class="empty-state">Cargando eventos sísmicos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SeisFlow ELT &bull; Datos abiertos de <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS Earthquake Hazards Program</a></span>
+      <span>100% libre de AWS &bull; DuckDB + dbt-core + GitHub Actions</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

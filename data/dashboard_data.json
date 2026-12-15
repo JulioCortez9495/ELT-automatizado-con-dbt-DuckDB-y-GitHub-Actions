@@ -1,0 +1,287 @@
+{
+  "kpis": {
+    "total_earthquakes": 398,
+    "max_magnitude": 5.9,
+    "avg_depth_km": 54.59,
+    "strong_events_count": 32,
+    "last_updated_utc": "2026-12-15 23:18:23 UTC"
+  },
+  "summary": [
+    {
+      "magnitude_category": "Fuerte",
+      "total_events": 32,
+      "avg_magnitude": 5.19,
+      "max_magnitude": 5.9,
+      "avg_depth_km": 73.58,
+      "tsunami_alert_count": 1
+    },
+    {
+      "magnitude_category": "Moderado",
+      "total_events": 124,
+      "avg_magnitude": 4.52,
+      "max_magnitude": 4.9,
+      "avg_depth_km": 93.45,
+      "tsunami_alert_count": 0
+    },
+    {
+      "magnitude_category": "Menor",
+      "total_events": 242,
+      "avg_magnitude": 2.97,
+      "max_magnitude": 3.91,
+      "avg_depth_km": 32.17,
+      "tsunami_alert_count": 0
+    }
+  ],
+  "daily_trends": [
+    {
+      "event_date_utc": "2026-12-08",
+      "total_events": 1,
+      "max_magnitude": 4.3,
+      "avg_magnitude": 4.3
+    },
+    {
+      "event_date_utc": "2026-12-09",
+      "total_events": 72,
+      "max_magnitude": 5.9,
+      "avg_magnitude": 3.53
+    },
+    {
+      "event_date_utc": "2026-12-10",
+      "total_events": 52,
+      "max_magnitude": 5.1,
+      "avg_magnitude": 3.46
+    },
+    {
+      "event_date_utc": "2026-12-11",
+      "total_events": 56,
+      "max_magnitude": 5.2,
+      "avg_magnitude": 3.69
+    },
+    {
+      "event_date_utc": "2026-12-12",
+      "total_events": 60,
+      "max_magnitude": 5.4,
+      "avg_magnitude": 3.75
+    },
+    {
+      "event_date_utc": "2026-12-13",
+      "total_events": 62,
+      "max_magnitude": 5.4,
+      "avg_magnitude": 3.65
+    },
+    {
+      "event_date_utc": "2026-12-14",
+      "total_events": 56,
+      "max_magnitude": 5.7,
+      "avg_magnitude": 3.51
+    },
+    {
+      "event_date_utc": "2026-12-15",
+      "total_events": 39,
+      "max_magnitude": 5.3,
+      "avg_magnitude": 3.94
+    }
+  ],
+  "top_events": [
+    {
+      "id": "us6000uh7x",
+      "event_time_utc": "2026-12-09T14:49:05.132000",
+      "event_time_formatted": "2026-12-09 14:49 UTC",
+      "place": "western Indian-Antarctic Ridge",
+      "region": "western Indian-Antarctic Ridge",
+      "magnitude": 5.9,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "green",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x"
+    },
+    {
+      "id": "us7000u63y",
+      "event_time_utc": "2026-12-14T10:08:23.499000",
+      "event_time_formatted": "2026-12-14 10:08 UTC",
+      "place": "46 km ENE of Ossora, Russia",
+      "region": "Russia",
+      "magnitude": 5.7,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "green",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63y"
+    },
+    {
+      "id": "us7000u61t",
+      "event_time_utc": "2026-12-13T21:13:20.947000",
+      "event_time_formatted": "2026-12-13 21:13 UTC",
+      "place": "73 km ENE of Dingxi, China",
+      "region": "China",
+      "magnitude": 5.4,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "yellow",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t"
+    },
+    {
+      "id": "us7000u61d",
+      "event_time_utc": "2026-12-13T19:45:44.514000",
+      "event_time_formatted": "2026-12-13 19:45 UTC",
+      "place": "266 km ESE of Attu Station, Alaska",
+      "region": "Alaska",
+      "magnitude": 5.4,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "green",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d"
+    },
+    {
+      "id": "us7000u5ua",
+      "event_time_utc": "2026-12-12T11:20:40.920000",
+      "event_time_formatted": "2026-12-12 11:20 UTC",
+      "place": "199 km NW of Tobelo, Indonesia",
+      "region": "Indonesia",
+      "magnitude": 5.4,
+      "magnitude_category": "Fuerte",
+      "depth_km": 51.34,
+      "alert": "green",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua"
+    },
+    {
+      "id": "us7000u6e1",
+      "event_time_utc": "2026-12-15T19:12:27.705000",
+      "event_time_formatted": "2026-12-15 19:12 UTC",
+      "place": "24 km NW of Norsup, Vanuatu",
+      "region": "Vanuatu",
+      "magnitude": 5.3,
+      "magnitude_category": "Fuerte",
+      "depth_km": 34.06,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6e1"
+    },
+    {
+      "id": "us7000u6a3",
+      "event_time_utc": "2026-12-15T06:21:57.042000",
+      "event_time_formatted": "2026-12-15 06:21 UTC",
+      "place": "52 km ENE of Ossora, Russia",
+      "region": "Russia",
+      "magnitude": 5.3,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6a3"
+    },
+    {
+      "id": "us7000u5ws",
+      "event_time_utc": "2026-12-12T21:52:03",
+      "event_time_formatted": "2026-12-12 21:52 UTC",
+      "place": "south of the Fiji Islands",
+      "region": "south of the Fiji Islands",
+      "magnitude": 5.3,
+      "magnitude_category": "Fuerte",
+      "depth_km": 513.85,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ws"
+    },
+    {
+      "id": "us6000uh77",
+      "event_time_utc": "2026-12-09T11:07:18.213000",
+      "event_time_formatted": "2026-12-09 11:07 UTC",
+      "place": "268 km SSE of Tabiauan, Philippines",
+      "region": "Philippines",
+      "magnitude": 5.3,
+      "magnitude_category": "Fuerte",
+      "depth_km": 544.1,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh77"
+    },
+    {
+      "id": "us7000u6bw",
+      "event_time_utc": "2026-12-15T14:11:57.501000",
+      "event_time_formatted": "2026-12-15 14:11 UTC",
+      "place": "South Sandwich Islands region",
+      "region": "South Sandwich Islands region",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 113.69,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw"
+    },
+    {
+      "id": "us7000u64g",
+      "event_time_utc": "2026-12-14T14:53:24.640000",
+      "event_time_formatted": "2026-12-14 14:53 UTC",
+      "place": "103 km SE of Vilyuchinsk, Russia",
+      "region": "Russia",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 47.51,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64g"
+    },
+    {
+      "id": "us7000u62m",
+      "event_time_utc": "2026-12-14T02:09:23.581000",
+      "event_time_formatted": "2026-12-14 02:09 UTC",
+      "place": "77 km ENE of Hihifo, Tonga",
+      "region": "Tonga",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62m"
+    },
+    {
+      "id": "us7000u5ur",
+      "event_time_utc": "2026-12-12T13:09:09.826000",
+      "event_time_formatted": "2026-12-12 13:09 UTC",
+      "place": "Reykjanes Ridge",
+      "region": "Reykjanes Ridge",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ur"
+    },
+    {
+      "id": "us7000u5u9",
+      "event_time_utc": "2026-12-12T11:17:20.823000",
+      "event_time_formatted": "2026-12-12 11:17 UTC",
+      "place": "129 km ENE of Mocímboa, Mozambique",
+      "region": "Mozambique",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 10.0,
+      "alert": "none",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9"
+    },
+    {
+      "id": "aka2026yltogv",
+      "event_time_utc": "2026-12-11T05:00:44.616000",
+      "event_time_formatted": "2026-12-11 05:00 UTC",
+      "place": "8 km NNW of Minto, Alaska",
+      "region": "Alaska",
+      "magnitude": 5.2,
+      "magnitude_category": "Fuerte",
+      "depth_km": 5.0,
+      "alert": "green",
+      "tsunami": 0,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv"
+    }
+  ],
+  "pipeline_status": {
+    "dbt_tests_status": "passed",
+    "dbt_tests_passed": 27,
+    "dbt_tests_total": 27
+  }
+}

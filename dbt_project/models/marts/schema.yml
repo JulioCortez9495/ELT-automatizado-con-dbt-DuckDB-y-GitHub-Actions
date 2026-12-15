@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: mart_seismic_summary
+    description: "Capa Gold: resumen de sismos agrupados por categoría de magnitud."
+    columns:
+      - name: magnitude_category
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['Menor', 'Moderado', 'Fuerte', 'Mayor']
+      - name: total_events
+        tests:
+          - not_null
+      - name: avg_magnitude
+        tests:
+          - not_null
+      - name: avg_depth_km
+        tests:
+          - not_null
+      - name: tsunami_alert_count
+        tests:
+          - not_null
+
+  - name: mart_daily_trends
+    description: "Capa Gold: serie temporal diaria de conteo sísmico y magnitud máxima/promedio."
+    columns:
+      - name: event_date_utc
+        tests:
+          - unique
+          - not_null
+      - name: total_events
+        tests:
+          - not_null
+      - name: max_magnitude
+        tests:
+          - not_null
+
+  - name: mart_top_events
+    description: "Capa Gold: los 15 eventos sísmicos de mayor magnitud."
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: magnitude
+        tests:
+          - not_null
+      - name: magnitude_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Menor', 'Moderado', 'Fuerte', 'Mayor']
+      - name: place
+        tests:
+          - not_null
+      - name: event_time_formatted
+        tests:
+          - not_null
